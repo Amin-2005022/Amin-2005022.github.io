@@ -14,4 +14,4 @@ Static file library for sharing PDFs and PowerPoint files.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select the default branch and `/ (root)`, then save.
 4. Open the URL GitHub displays after deployment.
 
-Add future `.pdf`, `.ppt`, or `.pptx` files to the repository and add a matching link in `index.html`. Each file linked from the page can be opened or downloaded publicly.
+Add files to `ai/`, `android/`, `graphics/`, `scpe/` or `SDM/`, then commit and push. GitHub Pages lists them on the page automatically, so `index.html` needs no editing. Every file in those folders can be downloaded publicly.

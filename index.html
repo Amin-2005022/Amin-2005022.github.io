@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -151,356 +154,59 @@
       <p class="intro">Open or download the available documents below.</p>
     </header>
 
-    <details class="group">
-      <summary class="group-title">
-        <svg class="chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        AI
-        <span class="count">8 files</span>
-      </summary>
-      <div class="files">
+    {% comment %}
+      The file lists are built by GitHub Pages from whatever is in these folders.
+      To add a folder, add its name to "folders" and its heading to "titles", in the same position.
+    {% endcomment %}
+    {%- assign folders = "ai,android,graphics,scpe,SDM" | split: "," -%}
+    {%- assign titles = "AI,Android,Graphics,SCPE,SDM" | split: "," -%}
+    {%- assign all_files = site.static_files | sort: "path" -%}
+
+    {%- for folder in folders -%}
+    {%- assign count = 0 -%}
+    {%- capture rows -%}
+      {%- for file in all_files -%}
+        {%- assign parts = file.path | split: "/" -%}
+        {%- if parts[1] == folder -%}
+          {%- assign count = count | plus: 1 -%}
+          {%- assign ext = file.extname | remove_first: "." | downcase -%}
+          {%- case ext -%}
+            {%- when "pdf" -%}{%- assign type = "PDF document" -%}
+            {%- when "py" -%}{%- assign type = "Python file" -%}
+            {%- when "java" -%}{%- assign type = "Java file" -%}
+            {%- else -%}{%- assign type = ext | upcase | append: " file" -%}
+          {%- endcase %}
         <article class="file">
           <div>
-            <div class="file-name">AI 7 Constraint Satisfaction_updated.pdf</div>
-            <span class="file-type">PDF document</span>
+            <div class="file-name">{{ file.name | escape }}</div>
+            <span class="file-type">{{ type }}</span>
           </div>
-          <a class="download" href="ai/AI%207%20Constraint%20Satisfaction_updated.pdf" download>Download</a>
+          <a class="download" href="{{ file.path | remove_first: "/" | uri_escape | replace: "#", "%23" | replace: "?", "%3F" | escape }}" download>Download</a>
         </article>
-        <article class="file">
-          <div>
-            <div class="file-name">bfs.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="ai/bfs.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">complete_bfs.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="ai/complete_bfs.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">water_jug.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="ai/water_jug.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">standard_ucs.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="ai/standard_ucs.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">AI 8 Adversarial Search and Game Playing.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="ai/AI%208%20Adversarial%20Search%20and%20Game%20Playing.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">AI 9 Game Optimization.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="ai/AI%209%20Game%20Optimization.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">astar_graph.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="ai/astar_graph.py" download>Download</a>
-        </article>
-      </div>
-    </details>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture %}
 
     <details class="group">
       <summary class="group-title">
         <svg class="chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Android
-        <span class="count">12 files</span>
+        {{ titles[forloop.index0] }}
+        <span class="count">{{ count }} file{% if count != 1 %}s{% endif %}</span>
       </summary>
-      <div class="files">
-        <article class="file">
-          <div>
-            <div class="file-name">Manifest, Permissions &amp; UI Layouts.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="android/Manifest%2C%20Permissions%20%26%20UI%20Layouts.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">ConstraintLayout &amp; XML Layout Files.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="android/ConstraintLayout%20%26%20XML%20Layout%20Files.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">activity_main.xml</div>
-            <span class="file-type">XML layout</span>
-          </div>
-          <a class="download" href="android/activity_main.xml" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">Receivers, Providers &amp; the Manifest.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="android/Receivers%2C%20Providers%20%26%20the%20Manifest.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">SQLite Databases &amp; Room Persistence Library.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="android/SQLite%20Databases%20%26%20Room%20Persistence%20Library.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">AppDatabase.java</div>
-            <span class="file-type">Java source</span>
-          </div>
-          <a class="download" href="android/AppDatabase.java" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">Fruit.java</div>
-            <span class="file-type">Java source</span>
-          </div>
-          <a class="download" href="android/Fruit.java" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">FruitDao.java</div>
-            <span class="file-type">Java source</span>
-          </div>
-          <a class="download" href="android/FruitDao.java" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">Data Storage &amp; Persistence — Shared Preferences.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="android/Data%20Storage%20%26%20Persistence%20%E2%80%94%20Shared%20Preferences.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">Firebase Realtime Database &amp; Authentication.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="android/Firebase%20Realtime%20Database%20%26%20Authentication.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">MainActivity.java</div>
-            <span class="file-type">Java source</span>
-          </div>
-          <a class="download" href="android/MainActivity.java" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">Intents &amp; Activity Navigation.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="android/Intents%20%26%20Activity%20Navigation.pdf" download>Download</a>
-        </article>
+      <div class="files">{{ rows }}
       </div>
     </details>
-
-    <details class="group">
-      <summary class="group-title">
-        <svg class="chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Graphics
-        <span class="count">7 files</span>
-      </summary>
-      <div class="files">
-        <article class="file">
-          <div>
-            <div class="file-name">L1 – Introduction to Computer Graphics.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="graphics/L1%20%E2%80%93%20Introduction%20to%20Computer%20Graphics.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">L2 – Colour, Display Devices and Scan Conversion.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="graphics/L2%20%E2%80%93%20Colour%2C%20Display%20Devices%20and%20Scan%20Conversion.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">L3 – DDA Line Drawing Algorithm.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="graphics/L3%20%E2%80%93%20DDA%20Line%20Drawing%20Algorithm.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">L4 – Bresenham's Line Algorithm.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="graphics/L4%20%E2%80%93%20Bresenham%27s%20Line%20Algorithm.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">L5 – Midpoint Line and Midpoint Circle.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="graphics/L5%20%E2%80%93%20Midpoint%20Line%20and%20Midpoint%20Circle.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">L6 – Midpoint Ellipse.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="graphics/L6%20%E2%80%93%20Midpoint%20Ellipse.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">Lecture 7 – Filling Boundary, Flood and Scan-Line Fill.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="graphics/Lecture%207%20%E2%80%93%20Filling%20Boundary%2C%20Flood%20and%20Scan-Line%20Fill.pdf" download>Download</a>
-        </article>
-      </div>
-    </details>
-
-    <details class="group">
-      <summary class="group-title">
-        <svg class="chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        SCPE
-        <span class="count">13 files</span>
-      </summary>
-      <div class="files">
-        <article class="file">
-          <div>
-            <div class="file-name">Lab 02 – Sieve Benchmark.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="scpe/Lab%2002%20%E2%80%93%20Sieve%20Benchmark.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">sieve_benchmark.py</div>
-            <span class="file-type">Python script</span>
-          </div>
-          <a class="download" href="scpe/sieve_benchmark.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">Lab 03 – Synthetic Benchmarks.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="scpe/Lab%2003%20%E2%80%93%20Synthetic%20Benchmarks.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">synthetic_benchmark.py</div>
-            <span class="file-type">Python script</span>
-          </div>
-          <a class="download" href="scpe/synthetic_benchmark.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">Lab 04 – Profiling.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="scpe/Lab%2004%20%E2%80%93%20Profiling.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">profiling_lab.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="scpe/profiling_lab.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">profiling_hotspot_demo.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="scpe/profiling_hotspot_demo.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">Lab 05 – Interpreting Measured Data.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="scpe/Lab%2005%20%E2%80%93%20Interpreting%20Measured%20Data.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">lab5_statistics.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="scpe/lab5_statistics.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">lab5_compare_ci.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="scpe/lab5_compare_ci.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">Lab 06 – Comparing Alternatives t-test and ANOVA.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="scpe/Lab%2006%20%E2%80%93%20Comparing%20Alternatives%20t-test%20and%20ANOVA.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">lab6_ttest.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="scpe/lab6_ttest.py" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">lab6_anova.py</div>
-            <span class="file-type">Python file</span>
-          </div>
-          <a class="download" href="scpe/lab6_anova.py" download>Download</a>
-        </article>
-      </div>
-    </details>
-
-    <details class="group">
-      <summary class="group-title">
-        <svg class="chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        SDM
-        <span class="count">3 files</span>
-      </summary>
-      <div class="files">
-        <article class="file">
-          <div>
-            <div class="file-name">SDM Lab 02 – Product Backlog &amp; User Stories.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="SDM/SDM%20Lab%2002%20%E2%80%93%20Product%20Backlog%20%26%20User%20Stories.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">SDM Lab 03 – Git, GitHub &amp; Sprint Planning.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="SDM/SDM%20Lab%2003%20%E2%80%93%20Git%2C%20GitHub%20%26%20Sprint%20Planning.pdf" download>Download</a>
-        </article>
-        <article class="file">
-          <div>
-            <div class="file-name">SDM Lab 04 – Running the Sprint &amp; Scheduling.pdf</div>
-            <span class="file-type">PDF document</span>
-          </div>
-          <a class="download" href="SDM/SDM%20Lab%2004%20%E2%80%93%20Running%20the%20Sprint%20%26%20Scheduling.pdf" download>Download</a>
-        </article>
-      </div>
-    </details>
+    {%- endfor %}
   </main>
+
+  <script>
+    // Order names by number, so "AI 10" comes after "AI 9".
+    document.querySelectorAll('.files').forEach(function (list) {
+      Array.from(list.children).sort(function (a, b) {
+        return a.querySelector('.file-name').textContent.localeCompare(
+          b.querySelector('.file-name').textContent, undefined, { numeric: true, sensitivity: 'base' });
+      }).forEach(function (item) { list.appendChild(item); });
+    });
+  </script>
 </body>
 </html>
